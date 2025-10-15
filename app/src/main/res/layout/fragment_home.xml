@@ -10,7 +10,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:text="HI"
+        android:text="THIS SECTION IS LEFT INTENTIONALLY BLANK"
         android:textSize="24sp" />
 
 </FrameLayout>
