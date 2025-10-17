@@ -108,14 +108,21 @@ public class PlayFragment extends Fragment {
     private class Action implements View.OnClickListener {
         @Override
         public void onClick(View v) {
+
+            flashButton((Button) v);
+
             String clickedColor = v.getTag().toString();
             if (checkColor(clickedColor)) {
                 playerInputList.add(clickedColor);
+
+                // Check if the player has completed the round
                 if (playerInputList.size() == computerInputList.size()) {
                     triggerVibration();
-                    startNewRound();
+                    // Add a small delay before starting the next round so the player can see the flash
+                    new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                        startNewRound();
+                    }, 500);
                 }
-
             } else {
                 triggerVibration();
                 gameLayout.setVisibility(View.INVISIBLE);
@@ -123,6 +130,7 @@ public class PlayFragment extends Fragment {
             }
         }
     }
+
     private void triggerVibration() {
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
             vibrator.vibrate(VibrationEffect.createOneShot(500, VibrationEffect.DEFAULT_AMPLITUDE));
@@ -134,20 +142,22 @@ public class PlayFragment extends Fragment {
     public void runThroughColors() {
         setButtonsEnabled(false);
         Handler handler = new Handler(Looper.getMainLooper());
-        long delay = 500;
+        long delay = 700;
 
         for (int i = 0; i < computerInputList.size(); i++) {
             final int index = i;
             handler.postDelayed(() -> {
-                if (getContext() != null) {
-                    Toast.makeText(getContext(), computerInputList.get(index).toUpperCase(), Toast.LENGTH_SHORT).show();
+                Button buttonToFlash = findButtonByColor(computerInputList.get(index));
+                if (buttonToFlash != null) {
+                    flashButton(buttonToFlash);
                 }
                 if (index == computerInputList.size() - 1) {
-                    setButtonsEnabled(true);
+                    handler.postDelayed(() -> setButtonsEnabled(true), 400);
                 }
             }, delay * (i + 1));
         }
     }
+
 
     private void setButtonsEnabled(boolean enabled) {
         View view = getView();
@@ -158,4 +168,27 @@ public class PlayFragment extends Fragment {
             view.findViewById(R.id.blueButton).setEnabled(enabled);
         }
     }
+
+    private void flashButton(Button button) {
+        Handler handler = new Handler(Looper.getMainLooper());
+        button.setAlpha(0.5f);
+        handler.postDelayed(() -> button.setAlpha(1.0f), 200); // Flash duration of 200ms
+    }
+
+    private Button findButtonByColor(String colorTag) {
+        View view = getView();
+        if (view == null) return null;
+
+        if(colorTag.equals("red"))
+                return view.findViewById(R.id.redButton);
+        else if(colorTag.equals("yellow"))
+                return view.findViewById(R.id.yellowButton);
+        else if(colorTag.equals("green"))
+                return view.findViewById(R.id.greenButton);
+        else if(colorTag.equals("blue"))
+                return view.findViewById(R.id.blueButton);
+        else
+                return null;
+        }
+
 }
