@@ -1,8 +1,7 @@
 package com.aregbesolamuhammad.customproject;
 
-import static androidx.core.content.ContextCompat.getSystemService;
-
 import android.content.Context;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -14,11 +13,10 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.GridLayout;
 import android.widget.LinearLayout;
-import android.widget.Toast;
+import android.widget.TextView;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,17 +27,20 @@ public class PlayFragment extends Fragment {
     private List<String> computerInputList;
     private GridLayout gameLayout;
     private LinearLayout mainLayout, lossLayout;
+    private GameViewModel gameViewModel;
 
     @Override
-    public View onCreateView( LayoutInflater inflater,  ViewGroup container,
-                              Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_play, container, false);
     }
 
     @Override
-    public void onViewCreated(View view, Bundle savedInstanceState) {
+    public void onViewCreated(android.view.View view, Bundle savedInstanceState) {
 
         super.onViewCreated(view, savedInstanceState);
+        gameViewModel = new ViewModelProvider(requireActivity()).get(GameViewModel.class);
+
         vibrator = (Vibrator) getActivity().getSystemService(Context.VIBRATOR_SERVICE);
         playerInputList = new ArrayList<>();
         computerInputList = new ArrayList<>();
@@ -110,24 +111,29 @@ public class PlayFragment extends Fragment {
         public void onClick(View v) {
 
             flashButton((Button) v);
-
             String clickedColor = v.getTag().toString();
             if (checkColor(clickedColor)) {
                 playerInputList.add(clickedColor);
+                playMusicByColor(clickedColor);
 
-                // Check if the player has completed the round
                 if (playerInputList.size() == computerInputList.size()) {
                     triggerVibration();
-                    // Add a small delay before starting the next round so the player can see the flash
                     new Handler(Looper.getMainLooper()).postDelayed(() -> {
                         startNewRound();
                     }, 500);
                 }
             } else {
                 triggerVibration();
+                int finalScore = computerInputList.size() - 1;
+                TextView scoreTextView = getView().findViewById(R.id.textView);
+                scoreTextView.setText("Score: " + finalScore);
+                if (finalScore > gameViewModel.highScore.getValue()) {
+                    gameViewModel.highScore.setValue(finalScore);
+                }
                 gameLayout.setVisibility(View.INVISIBLE);
                 lossLayout.setVisibility(View.VISIBLE);
             }
+
         }
     }
 
@@ -148,6 +154,7 @@ public class PlayFragment extends Fragment {
             final int index = i;
             handler.postDelayed(() -> {
                 Button buttonToFlash = findButtonByColor(computerInputList.get(index));
+                playMusicByColor(computerInputList.get(index));
                 if (buttonToFlash != null) {
                     flashButton(buttonToFlash);
                 }
@@ -171,8 +178,8 @@ public class PlayFragment extends Fragment {
 
     private void flashButton(Button button) {
         Handler handler = new Handler(Looper.getMainLooper());
-        button.setAlpha(0.5f);
-        handler.postDelayed(() -> button.setAlpha(1.0f), 200); // Flash duration of 200ms
+        button.setAlpha(0.3f);
+        handler.postDelayed(() -> button.setAlpha(1.0f), 500);
     }
 
     private Button findButtonByColor(String colorTag) {
@@ -190,5 +197,30 @@ public class PlayFragment extends Fragment {
         else
                 return null;
         }
+
+
+    public void playMusicByColor(String color) {
+        MediaPlayer mp = null;
+        switch (color) {
+            case "red":
+                mp = MediaPlayer.create(getContext(), R.raw.door);
+                break;
+            case "yellow":
+                mp = MediaPlayer.create(getContext(), R.raw.re);
+                break;
+            case "green":
+                mp = MediaPlayer.create(getContext(), R.raw.mi);
+                break;
+            case "blue":
+                mp = MediaPlayer.create(getContext(), R.raw.fa);
+                break;
+        }
+
+        if (mp != null) {
+            mp.start();
+            mp.setOnCompletionListener(mediaPlayer -> mediaPlayer.release());
+        }
+    }
+
 
 }

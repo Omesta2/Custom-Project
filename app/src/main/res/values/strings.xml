@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">Custom Project</string>
     <string name="home">Home</string>
-    <string name="cool_animation">Cool Animation</string>
+    <string name="cool_animation">High Score</string>
+    <string name="high_score_format">High Score: %1$d</string>
     <string name="search">Play</string>
 </resources>

@@ -7,11 +7,13 @@
     tools:context=".HomeFragment">
 
     <TextView
+        android:padding="100dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
+        android:gravity="center"
         android:text="THIS SECTION IS LEFT INTENTIONALLY BLANK"
         android:textSize="24sp" />
+
 
 </FrameLayout>
     
