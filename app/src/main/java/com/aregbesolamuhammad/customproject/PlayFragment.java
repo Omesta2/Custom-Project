@@ -186,7 +186,7 @@ public class PlayFragment extends Fragment {
         View view = getView();
         if (view == null) return null;
 
-        if(colorTag.equals("red"))
+        else if(colorTag.equals("red"))
                 return view.findViewById(R.id.redButton);
         else if(colorTag.equals("yellow"))
                 return view.findViewById(R.id.yellowButton);
