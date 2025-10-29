@@ -5,7 +5,8 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    tools:context=".MainActivity"
+    android:background="@color/gay">
 
     <FrameLayout
         android:id="@+id/fragment_container"
@@ -18,6 +19,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        app:menu="@menu/bottom_nav_menu" />
+        app:menu="@menu/bottom_nav_menu"
+        app:itemIconSize="20dp"
+        app:itemPaddingTop="8dp"
+        app:itemPaddingBottom="8dp"
+    />
+
 
 </RelativeLayout>

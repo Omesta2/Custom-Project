@@ -4,4 +4,6 @@
     <string name="cool_animation">High Score</string>
     <string name="high_score_format">High Score: %1$d</string>
     <string name="search">Play</string>
+    <string name="MainGreeting">WELCOME TO SIMON! THE ULTIMATE TEST OF MEMORY!</string>
+    <string name="Explantion">Use the bottom navigation bar to play the game and reach the highest score!</string>
 </resources>

@@ -10,6 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
+        android:background="@color/mistyRed"
         >
         <TextView
             android:layout_width="match_parent"
@@ -29,17 +30,18 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
+        android:background="@color/mistyYellow"
         >
         <TextView
             android:id="@+id/textView"
             android:layout_width="match_parent"
-            android:layout_height="400dp"
+            android:layout_height="200dp"
             android:layout_gravity="center"
             android:textSize="50dp"
             android:text="Score: 0"/>
         <TextView
             android:layout_width="match_parent"
-            android:layout_height="400dp"
+            android:layout_height="150dp"
             android:layout_gravity="center"
             android:textSize="50dp"
             android:text="Play Again?"/>

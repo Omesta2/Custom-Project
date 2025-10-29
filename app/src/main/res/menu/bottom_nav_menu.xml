@@ -4,7 +4,8 @@
     <item
         android:id="@+id/home"
         android:icon="@drawable/home"
-        android:title="@string/home" />
+        android:title="@string/home"
+        android:background="@color/mistyPurple"/>
 
     <item
         android:id="@+id/ani"

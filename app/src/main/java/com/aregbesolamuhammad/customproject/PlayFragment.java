@@ -128,7 +128,7 @@ public class PlayFragment extends Fragment {
                 TextView scoreTextView = getView().findViewById(R.id.textView);
                 scoreTextView.setText("Score: " + finalScore);
                 if (finalScore > gameViewModel.highScore.getValue()) {
-                    gameViewModel.highScore.setValue(finalScore);
+                    gameViewModel.UpdateHighScore(finalScore);
                 }
                 gameLayout.setVisibility(View.INVISIBLE);
                 lossLayout.setVisibility(View.VISIBLE);
@@ -185,7 +185,6 @@ public class PlayFragment extends Fragment {
     private Button findButtonByColor(String colorTag) {
         View view = getView();
         if (view == null) return null;
-
         else if(colorTag.equals("red"))
                 return view.findViewById(R.id.redButton);
         else if(colorTag.equals("yellow"))
@@ -200,6 +199,10 @@ public class PlayFragment extends Fragment {
 
 
     public void playMusicByColor(String color) {
+        if (color == null) {
+            return;
+        }
+
         MediaPlayer mp = null;
         switch (color) {
             case "red":
@@ -221,6 +224,7 @@ public class PlayFragment extends Fragment {
             mp.setOnCompletionListener(mediaPlayer -> mediaPlayer.release());
         }
     }
+
 
 
 }
